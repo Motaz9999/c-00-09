@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:00:11 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 06:55:25 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 09:54:22 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ ScalarConverter::~ScalarConverter() {}
 
 bool ScalarConverter::isInt(const std::string &str)
 {
-   std::size_t i = 0;
+    std::size_t i = 0;
     // int sig = 1; // positive  this fun for classification
     if (str[i] == '-')
     {
@@ -268,9 +268,105 @@ ScalarConverter::e_type ScalarConverter::detectType(const std::string &str)
         return TYPE_INVALID;
     }
 }
+void ScalarConverter::printChar(double value)
+{
+    if (value != value || value < std::numeric_limits<char>::min() || value > std::numeric_limits<char>::max())
+    {
+        std::cout << "char: impossible" << std::endl;
+        return;
+    }
+    char c = static_cast<char>(value); // handle -nums thats why we use unsign char and bc the fun cant take negative
+    if (!std::isprint(static_cast<unsigned char>(c)))
+    {
+        std::cout << "char: Non displayable" << std::endl;
+        return;
+    }
+
+    std::cout << "char" << ": \'" << static_cast<char>(value) << "\'" << std::endl;
+}
+
+void ScalarConverter::printInt(double value)
+{ // here just check of it inside the int range
+    if (value != value || value < static_cast<double>(std::numeric_limits<int>::min()) || value > static_cast<double>(std::numeric_limits<int>::max()))
+    {
+        std::cout << "int: impossible" << std::endl;
+        return;
+    }
+    std::cout << "int" << ": " << static_cast<int>(value) << std::endl;
+}
+
+static std::string formatFloating(double value)
+{
+    std::ostringstream oss;
+    oss << value; // put the float in it
+    std::string out = oss.str();
+    if (out.find('.') == std::string::npos && out.find('e') == std::string::npos && out.find('E') == std::string::npos) // then check if it have  . and e and E
+        out += ".0";
+    return out;
+}
+
+void ScalarConverter::printFloat(double value, bool overflow)
+{
+    if (overflow)
+    { // cant print
+        std::cout << "float" << ": impossible" << std::endl;
+        return;
+    }
+    if (value != value)
+    {
+        std::cout << "float" << ": nanf" << std::endl;
+        return;
+    }
+    if (value == std::numeric_limits<double>::infinity())
+    {
+        std::cout << "float: +inff" << std::endl;
+        return;
+    }
+    if (value == -std::numeric_limits<double>::infinity())
+    {
+        std::cout << "float: -inff" << std::endl;
+        return;
+    }
+    // check range out range mean +-inff
+    if (-std::numeric_limits<float>::max() > value || std::numeric_limits<float>::max() < value)
+    {
+        std::cout << "float" << ": impossible" << std::endl;
+        return;
+    }
+
+    float f = static_cast<float>(value);
+    std::cout << "float: " << formatFloating(f) << "f" << std::endl;
+}
+void ScalarConverter::printDouble(double value, bool overflow)
+{
+    if (overflow)
+    { // cant print
+        std::cout << "double: impossible" << std::endl;
+        return;
+    }
+    if (value != value)
+    {
+        std::cout << "double: nan" << std::endl;
+        return;
+    }
+    if (value == std::numeric_limits<double>::infinity())
+    {
+        std::cout << "double: +inf" << std::endl;
+        return;
+    }
+    if (value == -std::numeric_limits<double>::infinity())
+    {
+        std::cout << "double: -inf" << std::endl;
+        return;
+    }
+    std::cout << "double: " << formatFloating(value) << std::endl;
+}
 void ScalarConverter::convert(const std::string &str)
 {
-    // double _value;
+    double value;
+    bool doubleOverFlow = false;
+    bool floatOverFlow = false;
+    char *end = NULL;
     e_type type = detectType(str); // inside it we do the classification
     // here we start with step 2 but just use this
     if (type == TYPE_INVALID)
@@ -281,6 +377,52 @@ void ScalarConverter::convert(const std::string &str)
                   << "double" << ": impossible" << std::endl;
         return;
     } // end of it
+    // now part 2 parsing
+    // ok here we have different type of casting
+    switch (type)
+    {
+    case TYPE_CHAR:
+    {
+        char c = (str.length() == 3) ? str[1] : str[0];
+        value = static_cast<double>(c);
+        break;
+    }
+    case TYPE_FLOAT:
+    {
+        errno = 0;
+        double raw = std::strtod(str.c_str(), &end);
+        doubleOverFlow = (errno == ERANGE && (raw == HUGE_VAL || raw == -HUGE_VAL));
+        floatOverFlow = (doubleOverFlow || raw > std::numeric_limits<float>::max() || raw < -std::numeric_limits<float>::max());
+        value = floatOverFlow ? raw : static_cast<double>(static_cast<float>(raw));
+        break;
+    }
+    case TYPE_INT:
+    case TYPE_DOUBLE:
+    {
+        errno = 0;
+        value = std::strtod(str.c_str(), &end);
+        doubleOverFlow = (errno == ERANGE && (value == HUGE_VAL || value == -HUGE_VAL));
+        floatOverFlow = (doubleOverFlow || value > std::numeric_limits<float>::max() || value < -std::numeric_limits<float>::max());
+        break;
+    }
+    case TYPE_SPECIAL_DOUBLE:
+    case TYPE_SPECIAL_FLOAT:
+    {
+        if (str == "nan" || str == "nanf")
+            value = std::numeric_limits<double>::quiet_NaN();
+        else if (str[0] == '-')
+            value = -std::numeric_limits<double>::infinity();
+        else
+            value = std::numeric_limits<double>::infinity();
+        break;
+    }
+    default:
+        return;
+    }
+    printChar(value);
+    printInt(value);
+    printFloat(value, floatOverFlow || doubleOverFlow);
+    printDouble(value, doubleOverFlow);
 }
 
 // recheck them  i mean double and float

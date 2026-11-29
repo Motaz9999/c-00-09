@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:08:19 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 06:45:32 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 06:58:20 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,9 +161,11 @@
 
 // ok now u have all u need to start building
 // u will have to start with this approach
-// 1.input validation check if it from the supported literal
-// 2.classification determine whether the literal is char , int, float , double
-// 3.parsing Extract the numerical value and store it in a common representation.
+// 1.input validation check if it from the supported literal done
+// 2.classification determine whether the literal is char , int, float , double done
+
+// 3.parsing Extract the numerical value and store it in a common representation.   
+
 // 4.char conversion  Check numeric range, then printable range.
 // 5.Int conversion Check integer boundaries before casting.
 // 6.Float conversion Check floating-point boundaries and handle special values.

@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:36:07 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 06:51:00 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 09:20:32 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,11 @@
 #include <cstddef>
 #include <iostream>
 #include <cctype>
-
+#include <limits>
+#include <cerrno>
+#include <cmath>
+#include <cstdlib>
+#include <sstream>
 class ScalarConverter
 {
 private:
@@ -42,6 +46,11 @@ private:
     static bool isDouble(const std::string &str);
     static bool isChar(const std::string &str);
     static bool isFloatingLiteral(const std::string &str, std::size_t end);
+
+    static void printChar(double value);
+    static void printInt(double value);
+    static void printFloat(double value, bool overflow);
+    static void printDouble(double value, bool overflow);
 
 public:
     static void convert(const std::string &str);
