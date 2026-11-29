@@ -1,6 +1,6 @@
 NAME = convert
 CXX = c++
-CXXFLAGS =  -std=c++98
+CXXFLAGS = -Wall -Werror -Wextra -std=c++98
 SRC = main.cpp ScalarConverter.cpp 
 OBJ = $(SRC:.cpp=.o)
 .PHONY: all clean fclean re

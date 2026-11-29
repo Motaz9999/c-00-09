@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:08:19 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 05:08:29 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 06:45:32 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,15 +176,15 @@ int main(int argc, char **argv)
 {
     if (argc != 2 || argv[1] == NULL) // no input
     {
-        std::cout << "Error : no value entered" << std::endl;
-        return 0;
+        std::cerr << "Error : no value entered" << std::endl;
+        return 1;
     }
     // ok now we take the char * and make to string;
     std::string str = argv[1];
     if (str.empty())
     {
-        std::cout << "Error : no value entered" << std::endl;
-        return 0;
+        std::cerr << "Error : no value entered" << std::endl;
+        return 1;
     }
     // next is aall on the class handled
     ScalarConverter::convert(str); // here we finish
