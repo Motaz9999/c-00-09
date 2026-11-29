@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:00:11 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/28 18:04:10 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 05:20:32 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,13 @@ bool ScalarConverter::isInt(const std::string &str)
 bool ScalarConverter::isChar(const std::string &str)
 {
     if ((str.length() == 1 && !std::isdigit(str[0])) ||
-        (str.length() == 3 && (str[0] == '\'' && str[2] == '\'') && !std::isdigit(str[1])))
+        (str.length() == 3 && (str[0] == '\'' && str[2] == '\'')))//'5' is char in this case 
         return true;
     return false;
 }
 
 // float must be number optional +- then number with dot and with f
+//-0f fix and 42f fix
 bool ScalarConverter::isFloat(const std::string &str)
 {
     int i = 0;
@@ -117,8 +118,11 @@ bool ScalarConverter::isFloat(const std::string &str)
         i++;
     }
     if (_digitCount == 0)
+        return false;   // this for this kind of cases .ef or .f
+    if (_isE || _isDot) // at least 1 true like what if i have 10000000000e or 10000000.0 both double not int
+        return true;    // this is the fix
+    else
         return false;
-    return true;
 }
 bool ScalarConverter::isDouble(const std::string &str)
 {
@@ -201,34 +205,39 @@ void ScalarConverter::convert(const std::string &str)
     {
         _isSpecial = true;
         _isFloat = true;
+        std::cout << "special" << std::endl;
     }
     else if ((str == "-inf" || str == "+inf" || str == "inf" || str == "nan"))
     {
         _isSpecial = true;
         _isDouble = true;
+        std::cout << "special" << std::endl;
     }
     else if (isChar(str)) // next is to check if it char  "a" or " 'a' " these are valid but watch out 0-9 not chars
     {
         _isChar = true;
+        std::cout << "char" << std::endl;
     }
     else if (isInt(str)) // next to check if it int its ok to start with
     {
         _isInt = true;
+        std::cout << "int" << std::endl;
     }
     else if (isFloat(str))
     {
         _isFloat = true;
+        std::cout << "float" << std::endl;
     }
     else if (isDouble(str))
     {
         _isDouble = true;
+        std::cout << "double" << std::endl;
     }
     else // INVALID
     {
         // error
-        std::cout << "char: impossible\nint : impossible\nfloat : impossible\ndouble : impossible "<<std::endl;
+        std::cout << "char: impossible\nint : impossible\nfloat : impossible\ndouble : impossible " << std::endl;
     }
 }
 
-
-//recheck them  i mean double and float 
+// recheck them  i mean double and float

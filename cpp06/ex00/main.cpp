@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:08:19 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/28 15:59:38 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/29 05:08:29 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,28 +160,33 @@
 // so it just use like this ScalarConverter::convert(str)
 
 // ok now u have all u need to start building
-//u will have to start with this approach 
-//1.input validation check if it from the supported literal 
-//2.classification determine whether the literal is char , int, float , double
-//3.parsing Extract the numerical value and store it in a common representation.
-//4.char conversion  Check numeric range, then printable range.
-//5.Int conversion Check integer boundaries before casting.
-//6.Float conversion Check floating-point boundaries and handle special values.
-//7.Double conversion Handle special values and format the result correctly.
+// u will have to start with this approach
+// 1.input validation check if it from the supported literal
+// 2.classification determine whether the literal is char , int, float , double
+// 3.parsing Extract the numerical value and store it in a common representation.
+// 4.char conversion  Check numeric range, then printable range.
+// 5.Int conversion Check integer boundaries before casting.
+// 6.Float conversion Check floating-point boundaries and handle special values.
+// 7.Double conversion Handle special values and format the result correctly.
 
-//btw output formating is important
+// btw output formating is important
 #include <iostream>
 #include "ScalarConverter.hpp"
 int main(int argc, char **argv)
 {
-    if (argc != 2 || argv[1] == NULL || argv[1] == "")//no input 
+    if (argc != 2 || argv[1] == NULL) // no input
     {
         std::cout << "Error : no value entered" << std::endl;
         return 0;
     }
     // ok now we take the char * and make to string;
     std::string str = argv[1];
-    //next is aall on the class handled 
-    ScalarConverter::convert(str);//here we finish
+    if (str.empty())
+    {
+        std::cout << "Error : no value entered" << std::endl;
+        return 0;
+    }
+    // next is aall on the class handled
+    ScalarConverter::convert(str); // here we finish
     return 0;
 }
