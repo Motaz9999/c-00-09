@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:00:11 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 09:54:22 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/30 05:23:18 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -212,7 +212,7 @@ bool ScalarConverter::isDouble(const std::string &str)
 {
     return isFloatingLiteral(str, str.length());
 }
-
+//this is for validation
 ScalarConverter::e_type ScalarConverter::detectType(const std::string &str)
 {
     if (str.empty())
@@ -270,7 +270,7 @@ ScalarConverter::e_type ScalarConverter::detectType(const std::string &str)
 }
 void ScalarConverter::printChar(double value)
 {
-    if (value != value || value < std::numeric_limits<char>::min() || value > std::numeric_limits<char>::max())
+    if (value != value || value < std::numeric_limits<char>::min() || value > std::numeric_limits<char>::max()) //first check if it  real value then check the range of char
     {
         std::cout << "char: impossible" << std::endl;
         return;
@@ -282,12 +282,12 @@ void ScalarConverter::printChar(double value)
         return;
     }
 
-    std::cout << "char" << ": \'" << static_cast<char>(value) << "\'" << std::endl;
+    std::cout << "char" << ": \'" << static_cast<char>(value) << "\'" << std::endl;//print it 
 }
 
 void ScalarConverter::printInt(double value)
-{ // here just check of it inside the int range
-    if (value != value || value < static_cast<double>(std::numeric_limits<int>::min()) || value > static_cast<double>(std::numeric_limits<int>::max()))
+{ // here just check of it inside the int range if it outrange or not
+    if (value != value || value < static_cast<double>(std::numeric_limits<int>::min()) || value > static_cast<double>(std::numeric_limits<int>::max())) // same shit here but we use double cast bc we comp with int and for more precision
     {
         std::cout << "int: impossible" << std::endl;
         return;
@@ -295,7 +295,9 @@ void ScalarConverter::printInt(double value)
     std::cout << "int" << ": " << static_cast<int>(value) << std::endl;
 }
 
-static std::string formatFloating(double value)
+//this very important fun to always print the float point with precision its ok if it was outside the scope but we only use here so its from the class
+//npos-> no postion
+std::string ScalarConverter::formatFloating(double value)
 {
     std::ostringstream oss;
     oss << value; // put the float in it
@@ -359,8 +361,9 @@ void ScalarConverter::printDouble(double value, bool overflow)
         std::cout << "double: -inf" << std::endl;
         return;
     }
-    std::cout << "double: " << formatFloating(value) << std::endl;
+    std::cout << "double: " << formatFloating(value) << std::endl;//we already checked the range outside
 }
+
 void ScalarConverter::convert(const std::string &str)
 {
     double value;
@@ -383,17 +386,17 @@ void ScalarConverter::convert(const std::string &str)
     {
     case TYPE_CHAR:
     {
-        char c = (str.length() == 3) ? str[1] : str[0];
+        char c = (str.length() == 3) ? str[1] : str[0];//take the char 
         value = static_cast<double>(c);
         break;
     }
     case TYPE_FLOAT:
     {
         errno = 0;
-        double raw = std::strtod(str.c_str(), &end);
-        doubleOverFlow = (errno == ERANGE && (raw == HUGE_VAL || raw == -HUGE_VAL));
-        floatOverFlow = (doubleOverFlow || raw > std::numeric_limits<float>::max() || raw < -std::numeric_limits<float>::max());
-        value = floatOverFlow ? raw : static_cast<double>(static_cast<float>(raw));
+        double raw = std::strtod(str.c_str(), &end);//first take the value
+        doubleOverFlow = (errno == ERANGE && (raw == HUGE_VAL || raw == -HUGE_VAL));//now see it if it overflow the double  // if it yes it return errno true and the raw is HUGE_VAL ==  +-Infinity
+        floatOverFlow = (doubleOverFlow || raw > std::numeric_limits<float>::max() || raw < -std::numeric_limits<float>::max());//bc its float we check also if it outrange the float if the double didnt overflow
+        value = floatOverFlow ? raw : static_cast<double>(static_cast<float>(raw));//lastly we take the value good or overflowed we have 2 casting to save precision
         break;
     }
     case TYPE_INT:
@@ -402,7 +405,7 @@ void ScalarConverter::convert(const std::string &str)
         errno = 0;
         value = std::strtod(str.c_str(), &end);
         doubleOverFlow = (errno == ERANGE && (value == HUGE_VAL || value == -HUGE_VAL));
-        floatOverFlow = (doubleOverFlow || value > std::numeric_limits<float>::max() || value < -std::numeric_limits<float>::max());
+        floatOverFlow = (doubleOverFlow || value > std::numeric_limits<float>::max() || value < -std::numeric_limits<float>::max()); // same as float we need it when we try to print float from int so we just check here
         break;
     }
     case TYPE_SPECIAL_DOUBLE:
@@ -414,7 +417,7 @@ void ScalarConverter::convert(const std::string &str)
             value = -std::numeric_limits<double>::infinity();
         else
             value = std::numeric_limits<double>::infinity();
-        break;
+        break;//here are special cases for float and double but with no errors
     }
     default:
         return;

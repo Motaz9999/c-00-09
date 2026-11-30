@@ -6,7 +6,7 @@
 /*   By: moodeh <moodeh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:36:07 by moodeh            #+#    #+#             */
-/*   Updated: 2026/11/29 09:20:32 by moodeh           ###   ########.fr       */
+/*   Updated: 2026/11/30 05:20:44 by moodeh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ private:
     static void printInt(double value);
     static void printFloat(double value, bool overflow);
     static void printDouble(double value, bool overflow);
+    static std::string formatFloating(double value);
 
 public:
     static void convert(const std::string &str);
