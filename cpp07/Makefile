@@ -1,7 +1,7 @@
-NAME = test11
+NAME = test12
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -MMD -MP
-SRC = practice11.cpp
+SRC = practice12.cpp
 OBJ = $(SRC:.cpp=.o)
 DEPS = $(OBJ:.o=.d)
 #this for dependency files so when u update header just use make not make re to update the executable
