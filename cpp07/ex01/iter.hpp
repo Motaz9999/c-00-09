@@ -12,13 +12,18 @@
 
 #ifndef ITER_HPP
 #define ITER_HPP
-#include <unistd.h>
-template <typename T  , typename F>
-void iter(T*ar  ,const size_t n , F function)
+
+#include <cstddef>
+
+template <typename T, typename F>
+void iter(T *ar, const std::size_t n, F function)
 {
-    for (size_t i = 0; i < n; i++)
+    if (!ar)
+        return;
+    for (std::size_t i = 0; i < n; i++)
     {
         function(ar[i]);
     }
 }
+
 #endif

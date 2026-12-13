@@ -32,7 +32,7 @@ Array<T>::Array() : _size(0), _data(NULL)
 {
 }
 template <typename T>
-Array<T>::Array(unsigned int size) : _size(size), _data(new T[_size]())
+Array<T>::Array(unsigned int size) : _size(size), _data(_size > 0 ? new T[_size]() : NULL)
 {
 }
 
